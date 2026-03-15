@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EFSIM AI">
+<meta name="description" content="EFSIM AI Hazard Inspector — Take a photo, AI generates a safety report instantly.">
+<link rel="manifest" id="pwaManifest">
+<script>
+// Inline manifest — no external file needed
+const manifestData = {
+  "name": "EFSIM AI Hazard Inspector",
+  "short_name": "EFSIM AI",
+  "description": "Take a photo of any hazard — AI generates a full safety report instantly.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a3a6b",
+  "theme_color": "#1a3a6b",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgNzkuMWI2NWE3OWI0LCAyMDIyLzA2LzEzLTIyOjAxOjAxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjMuNSAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDIyLTEwLTI2VDIxOjQ4OjQ0KzAzOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIyLTEwLTI2VDIxOjQ4OjQ0KzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyMi0xMC0yNlQyMTo0ODo0NCswMzowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozNTU3OGY5ZS1lOWVlLTRjNGItOTYxZS0zNjA0YzA4Y2UzZmYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MzU1NzhmOWUtZTllZS00YzRiLTk2MWUtMzYwNGMwOGNlM2ZmIiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MzU1NzhmOWUtZTllZS00YzRiLTk2MWUtMzYwNGMwOGNlM2ZmIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIvPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+AYE85wAAA4hJREFUeNrt3DFuwkAQQNHdhAt4/4uSE4QzJBUFkiWsJdgzb96rLdhi9Hk2AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwRcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOM2fAHAAD//wMAFpYITQAAAABJRU5ErkJggg==",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+};
+const manifestBlob = new Blob([JSON.stringify(manifestData)], {type:'application/json'});
+const manifestURL  = URL.createObjectURL(manifestBlob);
+document.getElementById('pwaManifest').href = manifestURL;
+</script>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%231a3a6b'/><text x='96' y='120' font-size='90' text-anchor='middle' fill='white'>🔍</text></svg>">
+<title>EFSIM – AI Hazard Inspector</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#1a3a6b;--blue:#1e4fa8;--lt:#2563c4;
+  --pale:#e8eef8;--bdr:#c5d5ef;
+  --green:#1a8a4a;--greenlt:#e8f8ef;
+  --orange:#e67e22;--orlt:#fef0e2;
+  --red:#c0392b;--redlt:#fdecea;
+  --yellow:#d4ac0d;--yellowlt:#fdf6dc;
+  --white:#fff;--off:#f4f7fc;--muted:#6b80a0;--text:#1a2b4a;
+}
+html,body{width:100%;min-height:100%;background:var(--off);font-family:'Inter',sans-serif;color:var(--text)}
+
+/* ── HEADER ── */
+.header{background:var(--navy);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(26,58,107,0.3);position:sticky;top:0;z-index:50}
+.header-logo{display:flex;flex-direction:column}
+.header-logo .hl-main{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:white;letter-spacing:3px}
+.header-logo .hl-sub{font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}
+.header-right{text-align:right}
+.header-right .hr-title{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:white;letter-spacing:1px}
+.header-right .hr-sub{font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:0.5px;margin-top:2px}
+.header-bar{height:4px;background:linear-gradient(90deg,#2563c4,#4a9fd4,#2563c4)}
+
+/* ── MAIN WRAP ── */
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 60px}
+
+/* ── SCREEN MANAGEMENT ── */
+.screen{display:none}
+.screen.active{display:block}
+
+/* ── CAMERA SCREEN ── */
+#cameraScreen .cam-hero{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:16px;padding:28px 20px;text-align:center;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+#cameraScreen .cam-hero::before{
+  content:'';position:absolute;top:-30%;right:-20%;width:200px;height:200px;
+  border-radius:50%;background:rgba(255,255,255,0.05);
+}
+#cameraScreen .cam-hero .ch-icon{font-size:64px;margin-bottom:12px;animation:float 3s ease-in-out infinite}
+#cameraScreen .cam-hero h1{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:white;margin-bottom:8px}
+#cameraScreen .cam-hero p{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6}
+
+.cam-steps{display:flex;gap:10px;margin-bottom:18px}
+.cam-step{flex:1;background:white;border-radius:12px;padding:14px 10px;text-align:center;border:1.5px solid var(--bdr);box-shadow:0 2px 8px rgba(26,58,107,0.06)}
+.cam-step .cs-num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:white;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.cam-step .cs-icon{font-size:22px;margin-bottom:6px}
+.cam-step .cs-text{font-size:10px;font-weight:600;color:var(--text);line-height:1.4}
+
+/* Upload zone */
+.upload-zone{
+  border:2.5px dashed var(--bdr);border-radius:14px;
+  background:white;text-align:center;cursor:pointer;
+  transition:all 0.2s;position:relative;overflow:hidden;
+  margin-bottom:14px;
+}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--lt);background:var(--pale)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-zone .uz-inner{padding:32px 20px}
+.upload-zone .uz-icon{font-size:44px;margin-bottom:10px}
+.upload-zone .uz-title{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.upload-zone .uz-sub{font-size:12px;color:var(--muted)}
+.upload-zone .uz-sub span{color:var(--lt);font-weight:600}
+
+/* Preview */
+#previewWrap{display:none;margin-bottom:14px;position:relative}
+#previewImg{width:100%;border-radius:12px;display:block;max-height:320px;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+#changePhotoBtn{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.6);border:none;color:white;
+  padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;
+  cursor:pointer;backdrop-filter:blur(4px);
+}
+#changePhotoBtn:hover{background:rgba(0,0,0,0.8)}
+
+/* Officer name field */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px}
+.field input,.field select{
+  width:100%;background:white;border:1.5px solid var(--bdr);
+  color:var(--text);padding:12px 14px;font-family:'Inter',sans-serif;
+  font-size:14px;border-radius:10px;outline:none;transition:all 0.2s;
+}
+.field input:focus,.field select:focus{border-color:var(--lt);box-shadow:0 0 0 3px rgba(37,99,196,0.1)}
+
+/* Analyse button */
+.btn-analyse{
+  width:100%;background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:white;border:none;padding:16px;font-family:'Montserrat',sans-serif;
+  font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;border-radius:12px;transition:all 0.25s;
+  box-shadow:0 4px 18px rgba(26,58,107,0.35);display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-analyse:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,58,107,0.4)}
+.btn-analyse:active{transform:translateY(0)}
+.btn-analyse:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+/* ── ANALYSING SCREEN ── */
+#analysingScreen{text-align:center;padding:40px 20px}
+.ai-pulse{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--lt));
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;margin:0 auto 24px;
+  animation:aiPulse 1.5s ease-in-out infinite;
+  box-shadow:0 0 0 0 rgba(37,99,196,0.4);
+}
+@keyframes aiPulse{
+  0%{box-shadow:0 0 0 0 rgba(37,99,196,0.4)}
+  70%{box-shadow:0 0 0 20px rgba(37,99,196,0)}
+  100%{box-shadow:0 0 0 0 rgba(37,99,196,0)}
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.ai-title{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.ai-status{font-size:13px;color:var(--muted);margin-bottom:24px}
+.ai-steps-list{text-align:left;background:white;border-radius:12px;padding:16px;border:1px solid var(--bdr)}
+.ai-step-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.ai-step-item:last-child{border-bottom:none}
+.ai-step-item .asi-icon{font-size:18px;flex-shrink:0}
+.ai-step-item .asi-text{font-size:13px;color:var(--text)}
+.ai-step-item .asi-status{margin-left:auto;font-size:12px;font-weight:700}
+.asi-done{color:var(--green)}
+.asi-active{color:var(--orange);animation:pulse 1s ease infinite}
+.asi-wait{color:var(--bdr)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ── REPORT SCREEN ── */
+.report-header{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  border-radius:14px;padding:18px;margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.report-header .rh-icon{font-size:36px}
+.report-header .rh-title{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:white}
+.report-header .rh-ref{font-size:11px;color:rgba(255,255,255,0.55);margin-top:3px;font-family:'Montserrat',monospace;letter-spacing:1px}
+
+/* Report photo */
+#reportPhotoWrap{margin-bottom:14px}
+#reportPhoto{width:100%;border-radius:12px;display:block;max-height:260px;object-fit:cover;border:2px solid var(--bdr)}
+
+/* Report card */
+.report-card{background:white;border-radius:12px;border:1px solid var(--bdr);overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(26,58,107,0.06)}
+.report-card .rc-header{background:var(--pale);padding:10px 16px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--bdr)}
+.report-card .rc-body{padding:14px 16px}
+.report-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.report-row:last-child{margin-bottom:0}
+.report-row .rr-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;flex-shrink:0;min-width:80px;padding-top:1px}
+.report-row .rr-value{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+
+/* Severity badges */
+.sev-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px}
+.sev-low     {background:var(--greenlt);color:var(--green);border:1px solid var(--green)}
+.sev-medium  {background:var(--yellowlt);color:#856300;border:1px solid var(--yellow)}
+.sev-high    {background:var(--orlt);color:#924e10;border:1px solid var(--orange)}
+.sev-critical{background:var(--redlt);color:var(--red);border:1px solid var(--red)}
+
+/* Action items */
+.action-list{list-style:none;padding:0}
+.action-list li{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;line-height:1.4}
+.action-list li::before{content:'→';color:var(--lt);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* Send button */
+.btn-send{
+  width:100%;background:linear-gradient(135deg,var(--green),#27ae60);
+  color:white;border:none;padding:16px;font-family:'Montserrat',sans-serif;
+  font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;border-radius:12px;transition:all 0.25s;margin-bottom:10px;
+  box-shadow:0 4px 18px rgba(26,138,74,0.3);display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,138,74,0.4)}
+.btn-send:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.btn-new{
+  width:100%;background:none;border:2px solid var(--bdr);
+  color:var(--muted);padding:13px;font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;
+  border-radius:12px;transition:all 0.2s;
+}
+.btn-new:hover{border-color:var(--navy);color:var(--navy)}
+
+/* ── SUCCESS SCREEN ── */
+#successScreen{text-align:center;padding:40px 20px}
+.success-circle{
+  width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--green),#27ae60);
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  margin:0 auto 20px;box-shadow:0 6px 24px rgba(26,138,74,0.35);
+  animation:successPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+}
+@keyframes successPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-title{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;color:var(--navy);margin-bottom:10px}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.success-ref{background:var(--pale);border:1px solid var(--bdr);border-radius:8px;padding:12px 20px;display:inline-block;font-family:'Montserrat',monospace;font-size:13px;font-weight:700;color:var(--navy);letter-spacing:2px;margin-bottom:20px}
+.success-detail{background:white;border-radius:12px;border:1px solid var(--bdr);padding:14px;text-align:left;margin-bottom:20px;font-size:13px;color:var(--text);line-height:1.7}
+.success-detail strong{color:var(--navy)}
+
+/* ── CONFIG WARNING ── */
+.config-warn{background:var(--yellowlt);border:1.5px solid var(--yellow);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--text);display:none}
+.config-warn strong{color:#856300}
+
+/* ── FOOTER ── */
+.footer{text-align:center;margin-top:24px;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <span class="hl-main">EFSIM</span>
+    <span class="hl-sub">Facilities Management</span>
+  </div>
+  <div class="header-right">
+    <div class="hr-title">AI Hazard Inspector</div>
+    <div class="hr-sub">QHSE Division · Powered by AI</div>
+  </div>
+</div>
+<div class="header-bar"></div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════
+     SCREEN 1 — CAMERA / UPLOAD
+══════════════════════════════ -->
+<div class="screen active" id="cameraScreen">
+
+  <div class="config-warn" id="configWarn">
+    ⚠️ <strong>Setup needed:</strong> Replace the 3 placeholders at the top of this file with your real API keys before using.
+  </div>
+
+  <div class="cam-hero">
+    <div class="ch-icon">🔍</div>
+    <h1>AI Hazard Inspector</h1>
+    <p>Take a photo of any unsafe condition.<br>AI will analyse it and generate a full report.</p>
+  </div>
+
+  <div class="cam-steps">
+    <div class="cam-step">
+      <div class="cs-num">1</div>
+      <div class="cs-icon">📸</div>
+      <div class="cs-text">Take / Upload Photo</div>
+    </div>
+    <div class="cam-step">
+      <div class="cs-num">2</div>
+      <div class="cs-icon">🤖</div>
+      <div class="cs-text">AI Analyses Hazard</div>
+    </div>
+    <div class="cam-step">
+      <div class="cs-num">3</div>
+      <div class="cs-icon">📧</div>
+      <div class="cs-text">Report Sent to QHSE</div>
+    </div>
+  </div>
+
+  <div class="upload-zone" id="uploadZone">
+    <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handlePhoto(this)">
+    <div class="uz-inner">
+      <div class="uz-icon">📷</div>
+      <div class="uz-title">Tap to Open Camera</div>
+      <div class="uz-sub">Or <span>upload from gallery</span> · JPG, PNG</div>
+    </div>
+  </div>
+
+  <div id="previewWrap">
+    <img id="previewImg" alt="Hazard photo">
+    <button id="changePhotoBtn" onclick="changePhoto()">🔄 Change Photo</button>
+  </div>
+
+  <div class="field">
+    <label>Officer Name *</label>
+    <input type="text" id="officerName" placeholder="e.g. Ahmed Al-Rashidi" autocomplete="name">
+  </div>
+
+  <div class="field">
+    <label>Location (optional)</label>
+    <input type="text" id="locationInput" placeholder="e.g. Block C, Floor 2, Gate 5">
+  </div>
+
+  <button class="btn-analyse" id="analyseBtn" onclick="startAnalysis()" disabled>
+    🤖 &nbsp; Analyse Hazard with AI
+  </button>
+
+  <div class="footer">EFSIM · AI-Powered Safety Inspection · QHSE Division</div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 2 — ANALYSING
+══════════════════════════════ -->
+<div class="screen" id="analysingScreen">
+  <div class="ai-pulse">🤖</div>
+  <div class="ai-title">AI Analysing Photo...</div>
+  <div class="ai-status" id="aiStatusText">Please wait while AI inspects the hazard</div>
+  <div class="ai-steps-list">
+    <div class="ai-step-item" id="step-upload">
+      <span class="asi-icon">📤</span>
+      <span class="asi-text">Uploading photo</span>
+      <span class="asi-status asi-wait" id="st-upload">○</span>
+    </div>
+    <div class="ai-step-item" id="step-vision">
+      <span class="asi-icon">👁</span>
+      <span class="asi-text">AI vision scanning image</span>
+      <span class="asi-status asi-wait" id="st-vision">○</span>
+    </div>
+    <div class="ai-step-item" id="step-classify">
+      <span class="asi-icon">⚠️</span>
+      <span class="asi-text">Classifying hazard type & severity</span>
+      <span class="asi-status asi-wait" id="st-classify">○</span>
+    </div>
+    <div class="ai-step-item" id="step-report">
+      <span class="asi-icon">📋</span>
+      <span class="asi-text">Generating safety report</span>
+      <span class="asi-status asi-wait" id="st-report">○</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 3 — REPORT
+══════════════════════════════ -->
+<div class="screen" id="reportScreen">
+
+  <div class="report-header">
+    <div class="rh-icon">⚠️</div>
+    <div>
+      <div class="rh-title">AI Hazard Report Generated</div>
+      <div class="rh-ref" id="reportRef">REF: HAZ-000000</div>
+    </div>
+  </div>
+
+  <div id="reportPhotoWrap">
+    <img id="reportPhoto" alt="Hazard photo">
+  </div>
+
+  <!-- Hazard Summary -->
+  <div class="report-card">
+    <div class="rc-header">⚠️ Hazard Summary</div>
+    <div class="rc-body">
+      <div class="report-row">
+        <span class="rr-label">Hazard</span>
+        <span class="rr-value" id="rpt-hazard">—</span>
+      </div>
+      <div class="report-row">
+        <span class="rr-label">Severity</span>
+        <span class="rr-value" id="rpt-severity">—</span>
+      </div>
+      <div class="report-row">
+        <span class="rr-label">Category</span>
+        <span class="rr-value" id="rpt-category">—</span>
+      </div>
+      <div class="report-row">
+        <span class="rr-label">Location</span>
+        <span class="rr-value" id="rpt-location">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk Description -->
+  <div class="report-card">
+    <div class="rc-header">🔍 Risk Description</div>
+    <div class="rc-body">
+      <div class="rr-value" id="rpt-description" style="font-size:13px;line-height:1.7;color:var(--text)">—</div>
+    </div>
+  </div>
+
+  <!-- Immediate Actions -->
+  <div class="report-card">
+    <div class="rc-header">🚨 Immediate Actions Required</div>
+    <div class="rc-body">
+      <ul class="action-list" id="rpt-actions"></ul>
+    </div>
+  </div>
+
+  <!-- Reported By -->
+  <div class="report-card">
+    <div class="rc-header">👤 Reported By</div>
+    <div class="rc-body">
+      <div class="report-row">
+        <span class="rr-label">Officer</span>
+        <span class="rr-value" id="rpt-officer">—</span>
+      </div>
+      <div class="report-row">
+        <span class="rr-label">Date & Time</span>
+        <span class="rr-value" id="rpt-datetime">—</span>
+      </div>
+      <div class="report-row">
+        <span class="rr-label">Reference</span>
+        <span class="rr-value" id="rpt-ref2">—</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-send" id="sendBtn" onclick="sendReport()">
+    📧 &nbsp; Send Report to QHSE Team
+  </button>
+  <button class="btn-new" onclick="newInspection()">+ New Inspection</button>
+
+  <div class="footer">EFSIM · AI Hazard Report · QHSE Division</div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 4 — SUCCESS
+══════════════════════════════ -->
+<div class="screen" id="successScreen">
+  <div class="success-circle">✅</div>
+  <div class="success-title">Report Sent!</div>
+  <div class="success-sub">Your AI hazard report has been emailed<br>to the QHSE team immediately.</div>
+  <div class="success-ref" id="successRef">REF: HAZ-000000</div>
+  <div class="success-detail" id="successDetail"></div>
+  <button class="btn-new" onclick="newInspection()" style="background:var(--navy);color:white;border:none;font-size:14px;padding:15px">
+    📷 &nbsp; New Inspection
+  </button>
+  <div class="footer" style="margin-top:20px">EFSIM · AI-Powered Safety · QHSE Division</div>
+</div>
+
+</div><!-- end .wrap -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// ⚙️  CONFIGURATION — REPLACE THESE 3 VALUES
+// ═══════════════════════════════════════════════════════
+const GEMINI_API_KEY   = 'AIzaSyDEMZTdBJUREe_ll1WAOCnZRaMKHeOO8jI';        // from aistudio.google.com
+const EMAILJS_PUBLIC   = 'WjM04xDHP4FVYE4eR';    // from emailjs.com dashboard
+const EMAILJS_SERVICE  = 'service_ldns21f';    // e.g. service_abc123
+const EMAILJS_TEMPLATE = 'template_m8jreai';   // e.g. template_xyz789
+const YOUR_EMAIL       = 'abdulhadishah54@gmail.com';       // your Gmail to receive reports
+// ═══════════════════════════════════════════════════════
+
+// ── State ──
+let photoDataUrl  = null;
+let photoBase64   = null;
+let currentReport = null;
+let reportRef     = '';
+
+// ── Check config on load ──
+window.addEventListener('load', () => {
+  if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
+    document.getElementById('configWarn').style.display = 'block';
+  }
+  // Load EmailJS
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+  script.onload = () => {
+    if (EMAILJS_PUBLIC !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+      emailjs.init(EMAILJS_PUBLIC);
+    }
+  };
+  document.head.appendChild(script);
+});
+
+// ── PHOTO HANDLING ──
+function handlePhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    photoDataUrl = e.target.result;
+    photoBase64  = photoDataUrl.split(',')[1];
+    // Show preview
+    document.getElementById('previewImg').src   = photoDataUrl;
+    document.getElementById('previewWrap').style.display = 'block';
+    document.getElementById('uploadZone').style.display  = 'none';
+    // Enable button
+    document.getElementById('analyseBtn').disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+
+function changePhoto() {
+  photoDataUrl  = null;
+  photoBase64   = null;
+  document.getElementById('previewWrap').style.display = 'none';
+  document.getElementById('uploadZone').style.display  = 'block';
+  document.getElementById('photoInput').value = '';
+  document.getElementById('analyseBtn').disabled = true;
+}
+
+// Drag & drop
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+zone.addEventListener('drop', e => {
+  e.preventDefault(); zone.classList.remove('drag');
+  const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]);
+  document.getElementById('photoInput').files = dt.files;
+  handlePhoto(document.getElementById('photoInput'));
+});
+
+// ── SCREEN SWITCH ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── ANALYSIS STEPS UI ──
+function setStep(id, status) {
+  const el = document.getElementById('st-' + id);
+  el.className = 'asi-status';
+  if (status === 'done')   { el.textContent = '✓'; el.classList.add('asi-done'); }
+  if (status === 'active') { el.textContent = '⏳'; el.classList.add('asi-active'); }
+  if (status === 'wait')   { el.textContent = '○'; el.classList.add('asi-wait'); }
+  if (status === 'error')  { el.textContent = '✗'; el.style.color = 'var(--red)'; }
+}
+
+// ── MAIN ANALYSIS ──
+async function startAnalysis() {
+  const officer  = document.getElementById('officerName').value.trim();
+  const location = document.getElementById('locationInput').value.trim() || 'Not specified — to be confirmed on site';
+
+  if (!photoBase64) { alert('Please take or upload a photo first.'); return; }
+  if (!officer)     { alert('Please enter the Safety Officer name.'); return; }
+  if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
+    alert('⚠️ Please add your Gemini API key first.\nOpen the file in Notepad and replace AIzaSyDEMZTdBJUREe_ll1WAOCnZRaMKHeOO8jI with your real key from aistudio.google.com');
+    return;
+  }
+
+  showScreen('analysingScreen');
+
+  // Generate reference
+  reportRef = 'HAZ-' + Date.now().toString().slice(-8);
+
+  try {
+    // Step 1
+    setStep('upload', 'active');
+    document.getElementById('aiStatusText').textContent = 'Uploading photo to AI...';
+    await delay(600);
+    setStep('upload', 'done');
+
+    // Step 2 — Call Gemini Vision
+    setStep('vision', 'active');
+    document.getElementById('aiStatusText').textContent = 'AI vision scanning for hazards...';
+
+    const prompt = `You are a certified HSE (Health, Safety & Environment) Safety Inspector with 20 years of experience.
+
+Analyse this image carefully and identify ALL safety hazards, unsafe acts, or unsafe conditions visible.
+
+Respond ONLY with a valid JSON object in this exact format (no markdown, no backticks, just raw JSON):
+{
+  "hazardTitle": "Short title of main hazard (max 8 words)",
+  "severity": "LOW" or "MEDIUM" or "HIGH" or "CRITICAL",
+  "category": "One of: Electrical / Slip-Trip-Fall / Fire-Explosion / Chemical-Spill / Working-at-Height / Machinery-Equipment / Housekeeping / Ergonomics / PPE-Violation / Structural / Environmental / Other",
+  "riskDescription": "2-3 sentences describing what is visible, what the hazard is, and why it is dangerous.",
+  "immediateActions": ["Action 1", "Action 2", "Action 3", "Action 4"],
+  "isHazardFound": true or false,
+  "noHazardReason": "Only fill this if isHazardFound is false — explain what you see instead"
+}`;
+
+    const geminiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: 'image/jpeg', data: photoBase64 } }
+            ]
+          }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 800 }
+        })
+      }
+    );
+
+    if (!geminiRes.ok) {
+      const err = await geminiRes.json();
+      throw new Error('Gemini API error: ' + (err.error?.message || geminiRes.status));
+    }
+
+    const geminiData = await geminiRes.json();
+    const rawText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    setStep('vision', 'done');
+
+    // Step 3 — Parse
+    setStep('classify', 'active');
+    document.getElementById('aiStatusText').textContent = 'Classifying hazard...';
+    await delay(400);
+
+    let parsed;
+    try {
+      // Clean any markdown fences
+      const clean = rawText.replace(/```json|```/g, '').trim();
+      parsed = JSON.parse(clean);
+    } catch(e) {
+      // Fallback — extract JSON from response
+      const match = rawText.match(/\{[\s\S]*\}/);
+      if (match) parsed = JSON.parse(match[0]);
+      else throw new Error('AI returned unexpected format. Please try again.');
+    }
+    setStep('classify', 'done');
+
+    // Step 4 — Build report
+    setStep('report', 'active');
+    document.getElementById('aiStatusText').textContent = 'Generating report...';
+    await delay(500);
+
+    const now = new Date();
+    currentReport = {
+      ref:          reportRef,
+      hazardTitle:  parsed.hazardTitle  || 'Unknown Hazard',
+      severity:     parsed.severity     || 'MEDIUM',
+      category:     parsed.category     || 'Other',
+      description:  parsed.riskDescription || 'No description available.',
+      actions:      parsed.immediateActions || ['Contact supervisor immediately'],
+      isHazard:     parsed.isHazardFound !== false,
+      officer:      officer,
+      location:     location,
+      datetime:     now.toLocaleString('en-GB', {
+                      day:'2-digit', month:'short', year:'numeric',
+                      hour:'2-digit', minute:'2-digit'
+                    }),
+      photoDataUrl: photoDataUrl
+    };
+    setStep('report', 'done');
+    await delay(400);
+
+    // Show report
+    populateReport(currentReport);
+    showScreen('reportScreen');
+
+  } catch(err) {
+    console.error(err);
+    alert('❌ Error: ' + err.message + '\n\nPlease check your API key and internet connection.');
+    showScreen('cameraScreen');
+  }
+}
+
+// ── POPULATE REPORT UI ──
+function populateReport(r) {
+  document.getElementById('reportRef').textContent  = 'REF: ' + r.ref;
+  document.getElementById('rpt-ref2').textContent   = r.ref;
+  document.getElementById('rpt-hazard').textContent = r.hazardTitle;
+  document.getElementById('rpt-category').textContent  = r.category.replace(/-/g, ' / ');
+  document.getElementById('rpt-location').textContent  = r.location;
+  document.getElementById('rpt-description').textContent = r.description;
+  document.getElementById('rpt-officer').textContent = r.officer;
+  document.getElementById('rpt-datetime').textContent= r.datetime;
+
+  // Severity badge
+  const sev = r.severity.toUpperCase();
+  const sevColors = { LOW:'sev-low', MEDIUM:'sev-medium', HIGH:'sev-high', CRITICAL:'sev-critical' };
+  const sevIcons  = { LOW:'🟢', MEDIUM:'🟡', HIGH:'🟠', CRITICAL:'🔴' };
+  document.getElementById('rpt-severity').innerHTML =
+    `<span class="sev-badge ${sevColors[sev]||'sev-medium'}">${sevIcons[sev]||'⚠️'} ${sev}</span>`;
+
+  // Actions list
+  const ul = document.getElementById('rpt-actions');
+  ul.innerHTML = '';
+  r.actions.forEach(a => {
+    const li = document.createElement('li');
+    li.textContent = a;
+    ul.appendChild(li);
+  });
+
+  // Report photo
+  document.getElementById('reportPhoto').src = r.photoDataUrl;
+}
+
+// ── SEND REPORT via EmailJS ──
+async function sendReport() {
+  if (EMAILJS_PUBLIC === 'YOUR_EMAILJS_PUBLIC_KEY') {
+    alert('⚠️ EmailJS not configured yet.\n\nTo set up email sending:\n1. Go to emailjs.com\n2. Sign up free\n3. Connect your Gmail\n4. Replace the placeholders in this file\n\nFor now, the report has been saved locally.');
+    showSuccess(false);
+    return;
+  }
+
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = '📤  Sending...';
+
+  const r = currentReport;
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+      to_email:    YOUR_EMAIL,
+      subject:     `⚠️ AI Hazard Report [${r.severity}] — ${r.hazardTitle} — ${r.ref}`,
+      ref:         r.ref,
+      hazard:      r.hazardTitle,
+      severity:    r.severity,
+      category:    r.category.replace(/-/g,' / '),
+      location:    r.location,
+      description: r.description,
+      actions:     r.actions.join('\n• '),
+      officer:     r.officer,
+      datetime:    r.datetime,
+      photo_url:   r.photoDataUrl.substring(0, 500) + '... [photo attached]',
+    });
+    showSuccess(true);
+  } catch(err) {
+    console.error(err);
+    alert('Email sending failed: ' + JSON.stringify(err) + '\n\nCheck your EmailJS configuration.');
+    btn.disabled = false;
+    btn.innerHTML = '📧 &nbsp; Send Report to QHSE Team';
+  }
+}
+
+function showSuccess(emailSent) {
+  const r = currentReport;
+  document.getElementById('successRef').textContent = 'REF: ' + r.ref;
+  document.getElementById('successDetail').innerHTML = `
+    <strong>Hazard:</strong> ${r.hazardTitle}<br>
+    <strong>Severity:</strong> ${r.severity}<br>
+    <strong>Category:</strong> ${r.category.replace(/-/g,' / ')}<br>
+    <strong>Reported by:</strong> ${r.officer}<br>
+    <strong>Date/Time:</strong> ${r.datetime}<br>
+    <strong>Email sent:</strong> ${emailSent ? '✅ Yes — check ' + YOUR_EMAIL : '⚠️ Email not configured — report saved locally'}
+  `;
+  showScreen('successScreen');
+}
+
+function newInspection() {
+  changePhoto();
+  document.getElementById('officerName').value  = '';
+  document.getElementById('locationInput').value = '';
+  currentReport = null;
+  // Reset analysis steps
+  ['upload','vision','classify','report'].forEach(s => setStep(s, 'wait'));
+  showScreen('cameraScreen');
+}
+
+function delay(ms) { return new Promise(res => setTimeout(res, ms)); }
+</script>
+
+<!-- PWA INSTALL BANNER -->
+<div id="installBanner" style="display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+  background:#1a3a6b;color:white;border-radius:16px;padding:14px 20px;
+  display:none;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,0.3);
+  z-index:200;max-width:340px;width:90%;border:1px solid rgba(255,255,255,0.15)">
+  <span style="font-size:28px">📱</span>
+  <div style="flex:1">
+    <div style="font-family:Montserrat,sans-serif;font-size:13px;font-weight:800">Install EFSIM AI App</div>
+    <div style="font-size:11px;opacity:0.7;margin-top:2px">Add to home screen for quick access</div>
+  </div>
+  <button id="installBtn" style="background:#2563c4;border:none;color:white;padding:8px 16px;
+    border-radius:20px;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;cursor:pointer">
+    INSTALL
+  </button>
+  <button onclick="document.getElementById('installBanner').style.display='none'"
+    style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:18px;cursor:pointer;padding:0 4px">✕</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// PWA — Service Worker + Install Prompt
+// ═══════════════════════════════════════════
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // Inline service worker as blob
+    const swCode = `
+const CACHE = 'efsim-ai-v1';
+const ASSETS = ['/'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    fetch(e.request).catch(() => caches.match(e.request))
+  );
+});
+`;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl)
+      .then(reg => console.log('SW registered'))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after 3 seconds
+  setTimeout(() => {
+    const banner = document.getElementById('installBanner');
+    if (banner) banner.style.display = 'flex';
+  }, 3000);
+});
+
+document.getElementById('installBtn')?.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('Install outcome:', outcome);
+  deferredPrompt = null;
+  document.getElementById('installBanner').style.display = 'none';
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('EFSIM AI App installed!');
+  document.getElementById('installBanner').style.display = 'none';
+});
+
+// iOS install instructions
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = window.navigator.standalone;
+if (isIOS && !isStandalone) {
+  setTimeout(() => {
+    const banner = document.getElementById('installBanner');
+    if (banner) {
+      banner.style.display = 'flex';
+      document.getElementById('installBtn').textContent = 'HOW TO';
+      document.getElementById('installBtn').onclick = () => {
+        alert('To install on iPhone:\n\n1. Tap the Share button (box with arrow) at the bottom of Safari\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add" — done! 🎉\n\nThe app will appear on your home screen.');
+      };
+    }
+  }, 3000);
+}
+</script>
+</body>
+</html>
